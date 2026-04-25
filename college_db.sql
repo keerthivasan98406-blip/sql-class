@@ -5,13 +5,13 @@ CREATE DATABASE IF NOT EXISTS college_db;
 USE college_db;
 
 -- Students table
-CREATE TABLE students (
+CREATE TABLE IF NOT EXISTS students (
   student_id INT PRIMARY KEY,
   name VARCHAR(50)
 );
 
 -- Marks table
-CREATE TABLE marks (
+CREATE TABLE IF NOT EXISTS marks (
   mark_id INT PRIMARY KEY,
   student_id INT,
   subject VARCHAR(50),
@@ -20,13 +20,13 @@ CREATE TABLE marks (
 );
 
 -- Insert students
-INSERT INTO students VALUES
+INSERT IGNORE INTO students VALUES
 (1, 'Arun'),
 (2, 'Bala'),
 (3, 'Keerthi');
 
 -- Insert marks
-INSERT INTO marks VALUES
+INSERT IGNORE INTO marks VALUES
 (101, 1, 'Maths', 80),
 (102, 2, 'Science', 90),
 (103, 1, 'English', 85);
